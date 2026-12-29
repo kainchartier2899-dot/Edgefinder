@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EdgeFinder — Sports Betting Dashboard</title>
+<style>
+:root{color-scheme:dark;--bg:#090d16;--panel:#111827;--panel2:#172235;--line:#263449;--muted:#91a0b6;--text:#eef3fb;--green:#35d39a;--red:#ff6b78;--blue:#79a9ff;--amber:#f4bd62}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 500px at 80% -10%,#172947 0%,transparent 60%),var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#1b2a40;color:var(--text);border-radius:10px;padding:9px 12px}button:hover{border-color:#6485b8;background:#213550}.primary{background:var(--green);color:#062319;border:0;font-weight:800}.primary:hover{background:#5ce0ad}.ghost{background:transparent}.shell{max-width:1440px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}.brand{display:flex;gap:12px;align-items:center}.mark{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#37d69c,#2787b8);display:grid;place-items:center;color:#06251d;font-weight:900;font-size:20px}.brand h1{font-size:19px;letter-spacing:.12em;margin:0}.sub{color:var(--muted);font-size:12px}.topright{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.status{display:inline-flex;gap:7px;align-items:center;border:1px solid #245542;background:#102a24;color:#83e5bd;border-radius:99px;padding:6px 10px;font-size:11px;font-weight:700}.dot{width:7px;height:7px;background:var(--green);border-radius:50%}.demo{color:var(--amber);border-color:#604b2b;background:#2a2114}
+.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}.tab{white-space:nowrap;background:transparent;border-color:transparent;color:var(--muted)}.tab.active{background:#1b2c43;color:var(--text);border-color:#314b6d}
+h2{font-size:17px;margin:0 0 4px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:18px 0 12px}.sectionhead p{margin:0;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{background:linear-gradient(180deg,#141f30,#101826);border:1px solid var(--line);border-radius:16px;padding:15px;min-width:0}.metric-label{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}.metric{font-size:25px;font-weight:800;letter-spacing:-.04em;margin:7px 0 2px}.positive{color:var(--green)}.negative{color:var(--red)}.muted{color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr);gap:14px;margin-top:14px}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar select,.toolbar input{background:#0d1522;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px 10px}.toolbar input{min-width:150px}
+.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:620px}.table th{text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;padding:11px 8px;border-bottom:1px solid var(--line)}.table td{padding:12px 8px;border-bottom:1px solid #202d40;vertical-align:middle}.table tr:last-child td{border-bottom:0}.match{font-weight:700}.tiny{font-size:11px;color:var(--muted)}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 7px;font-size:10px;color:#c3d0e2}.edge{font-weight:800;color:var(--green)}.pickbtn{padding:6px 9px;font-size:11px}.side{display:flex;flex-direction:column;gap:14px}.list{display:flex;flex-direction:column;gap:9px}.pick{background:#0e1725;border:1px solid #26364d;border-radius:12px;padding:11px}.picktop{display:flex;justify-content:space-between;gap:8px}.pickname{font-weight:700}.pickmeta{font-size:11px;color:var(--muted);margin-top:4px}.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.halftime{border-color:#66502c;background:linear-gradient(145deg,#211c16,#111827)}.tag{font-size:10px;border-radius:6px;padding:3px 6px;background:#283a53;color:#c8d9f2}.tag.live{background:#392b17;color:#ffd18a}.bar{height:6px;background:#26364c;border-radius:99px;overflow:hidden;margin-top:8px}.bar span{display:block;height:100%;width:66%;background:linear-gradient(90deg,#2fc78e,#8ee8bd);border-radius:99px}.notice{margin-top:14px;padding:12px 14px;border-radius:12px;background:#211d15;border:1px solid #55462d;color:#e6c994;font-size:12px}.hidden{display:none!important}.tabview{display:none}.tabview.active{display:block}.foot{margin:20px 0 6px;color:var(--muted);font-size:11px;text-align:center}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr}.shell{padding:15px}.top{align-items:flex-start}.topright{justify-content:flex-end}}
+@media(max-width:520px){.top{flex-direction:column}.topright{justify-content:flex-start}.grid{gap:8px}.card{padding:12px}.metric{font-size:22px}.sectionhead{align-items:flex-start;flex-direction:column}.tabs{margin-right:-15px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+  <div class="brand"><div class="mark">E</div><div><h1>EDGEFINDER</h1><div class="sub">Sports market intelligence · manual betting only</div></div></div>
+  <div class="topright"><span class="status demo" id="feedStatus"><span class="dot" style="background:var(--amber)"></span> DEMO DATA</span><span class="status"><span class="dot"></span> Scanner UI ready</span><button class="ghost" id="refreshBtn">↻ Refresh view</button><button class="primary" id="connectBtn">Connect live feeds</button></div>
+</header>
+<nav class="tabs" aria-label="Dashboard navigation">
+  <button class="tab active" data-tab="overview">Overview</button><button class="tab" data-tab="scanner">Market scanner</button><button class="tab" data-tab="parlays">AI parlay builder</button><button class="tab" data-tab="halftime">Halftime</button><button class="tab" data-tab="analytics">Performance</button><button class="tab" data-tab="settings">Settings</button>
+</nav>
+<section id="overview" class="tabview active">
+  <div class="sectionhead"><div><h2>Today's overview</h2><p>Surface new opportunities first. Review every pick before placing a wager.</p></div><div class="toolbar"><span class="pill">Refresh target: 30 sec</span><span class="pill">Kalshi + sportsbooks</span></div></div>
+  <div class="grid">
+    <div class="card"><div class="metric-label">Markets monitored</div><div class="metric" id="marketCount">—</div><div class="tiny">Selections in the latest scan</div></div>
+    <div class="card"><div class="metric-label">New opportunities</div><div class="metric" id="newCount">—</div><div class="tiny">New selections since prior scan</div></div>
+    <div class="card"><div class="metric-label">Best estimated edge</div><div class="metric">—</div><div class="tiny">Requires verified odds + model</div></div>
+    <div class="card"><div class="metric-label">Parlays generated</div><div class="metric">—</div><div class="tiny">Builder can combine loaded picks</div></div>
+  </div>
+  <div class="layout">
+    <div class="card"><div class="sectionhead"><div><h2>Top opportunities</h2><p>Illustrative examples only — not current recommendations.</p></div><button class="pickbtn" onclick="switchTab('scanner')">Open scanner →</button></div>
+      <div class="tablewrap"><table class="table"><thead><tr><th>Market</th><th>Selection</th><th>Odds</th><th>Model edge</th><th></th></tr></thead><tbody id="topRows"></tbody></table></div>
+    </div>
+    <div class="side">
+      <div class="card halftime"><div class="picktop"><h2>Halftime watch</h2><span class="tag live">LIVE MODULE</span></div><p class="tiny">Games reaching halftime will appear here with first-half box score context and refreshed second-half lines.</p><div class="empty">No verified live halftime games loaded.</div><div class="actions"><button class="primary" onclick="switchTab('halftime')">Open halftime builder</button></div></div>
+      <div class="card"><h2>Quick parlay builder</h2><p class="tiny">Add picks from the scanner, then review combined odds and payout.</p><div id="quickSlip" class="empty">Your bet slip is empty.</div><div class="actions"><button onclick="switchTab('parlays')">Build a parlay →</button></div></div>
+    </div>
+  </div>
+  <div class="notice" id="dataNotice">Data status: demo mode. Start the local server, add your Odds API key to .env, then choose Connect live feeds. Kalshi public market data does not need a key.</div>
+</section>
+<section id="scanner" class="tabview">
+  <div class="sectionhead"><div><h2>Market scanner</h2><p>Live quotes refresh every 30 seconds while this page is open. Price changes are tracked between scans.</p></div></div>
+  <div class="card">
+    <div class="toolbar" style="margin-bottom:12px"><select id="sportFilter"><option value="all">All sports</option><option>NBA</option><option>NFL</option><option>NHL</option><option>NCAA Basketball</option><option>Soccer</option></select><select id="typeFilter"><option value="all">All bet types</option><option>Player prop</option><option>Game total</option><option>Spread</option><option>Moneyline</option></select><select id="sortFilter"><option value="edge">Sort: estimated edge</option><option value="odds">Sort: payout odds</option></select><input id="searchFilter" placeholder="Search teams or players…"></div>
+    <div class="tablewrap"><table class="table"><thead><tr><th>Game / player</th><th>Market</th><th>Pick</th><th>Odds</th><th>Est. edge</th><th>Source</th><th></th></tr></thead><tbody id="marketRows"></tbody></table></div>
+  </div>
+</section>
+<section id="parlays" class="tabview">
+  <div class="sectionhead"><div><h2>AI parlay builder</h2><p>Combine independently reviewed picks. Correlation and book rules must be checked before wagering.</p></div></div>
+  <div class="layout">
+    <div class="card"><div class="toolbar"><label class="tiny">Parlay style <select id="parlayStyle"><option value="balanced">Balanced value</option><option value="conservative">Lower leg count</option><option value="aggressive">Aggressive payout</option><option value="lottery">Lottery ticket</option></select></label><label class="tiny">Legs <select id="legCount"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option></select></label><label class="tiny">Stake ($) <input id="stake" type="number" min="0" step="0.50" value="5" style="width:85px"></label></div>
+      <div class="sectionhead"><div><h2 style="font-size:14px">Your selections</h2><p>Selections added from the scanner.</p></div><button class="ghost pickbtn" id="clearSlip">Clear slip</button></div><div id="slipItems" class="list"><div class="empty">No selections yet. Add picks from Market scanner.</div></div>
+      <div class="actions"><button class="primary" id="generateBtn">Generate parlay</button><button id="sampleBtn">Load demo picks</button></div>
+    </div>
+    <div class="card"><h2>Parlay estimate</h2><p class="tiny">Decimal odds are multiplied for this simple illustration. Real same-game parlays require provider-specific correlation pricing.</p><div class="metric" id="combinedOdds">—</div><div class="metric-label">Illustrative combined decimal odds</div><div style="margin-top:14px"><div class="metric positive" id="payout">$—</div><div class="metric-label">Potential return including stake</div></div><div class="bar"><span id="riskBar" style="width:0%"></span></div><p class="tiny" id="parlayNote">Add picks to calculate a sample return. This is not a probability forecast.</p></div>
+  </div>
+</section>
+<section id="halftime" class="tabview">
+  <div class="sectionhead"><div><h2>Halftime parlay builder</h2><p>Second-half opportunities based on verified halftime stats and refreshed live lines.</p></div><span class="tag live">HALFTIME MODE</span></div>
+  <div class="grid">
+    <div class="card"><div class="metric-label">Games at halftime</div><div class="metric">—</div><div class="tiny">Waiting for live scores</div></div><div class="card"><div class="metric-label">Second-half props</div><div class="metric">—</div><div class="tiny">Waiting for live prop feed</div></div><div class="card"><div class="metric-label">Line changes</div><div class="metric">—</div><div class="tiny">Requires timestamped odds history</div></div><div class="card"><div class="metric-label">Halftime parlays</div><div class="metric">—</div><div class="tiny">Generated from verified live picks</div></div>
+  </div>
+  <div class="layout"><div class="card"><h2>Halftime game queue</h2><p class="tiny">The scanner should prioritize current score, clock, player minutes, usage, foul trouble, pace, injuries and updated second-half lines.</p><div class="empty">No live halftime games available in demo mode.</div></div><div class="card"><h2>Halftime rules</h2><ul class="tiny"><li>Only include games confirmed at halftime.</li><li>Refresh each leg's price immediately before presenting it.</li><li>Separate player props from team/game markets.</li><li>Flag correlated legs and remove conflicting outcomes.</li><li>Show the timestamp and source for every line.</li></ul></div></div>
+</section>
+<section id="analytics" class="tabview">
+  <div class="sectionhead"><div><h2>Performance tracker</h2><p>Track recommendations separately from bets actually placed.</p></div></div>
+  <div class="grid"><div class="card"><div class="metric-label">Tracked picks</div><div class="metric">0</div></div><div class="card"><div class="metric-label">Record</div><div class="metric">—</div></div><div class="card"><div class="metric-label">Net profit</div><div class="metric">—</div></div><div class="card"><div class="metric-label">Closing line value</div><div class="metric">—</div></div></div>
+  <div class="card" style="margin-top:14px"><h2>Results ledger</h2><p class="tiny">No bets recorded. The connected version should save opening odds, closing odds, stake, result, fees and sportsbook.</p><div class="empty">Your tracked results will appear here.</div></div>
+</section>
+<section id="settings" class="tabview">
+  <div class="sectionhead"><div><h2>Scanner settings</h2><p>Initial configuration based on the selected project preferences.</p></div></div>
+  <div class="card" style="max-width:680px">
+    <div class="toolbar" style="justify-content:space-between"><span>Platforms</span><strong>Kalshi + sportsbooks</strong></div><hr style="border:0;border-top:1px solid var(--line);margin:13px 0"><div class="toolbar" style="justify-content:space-between"><span>Refresh target</span><strong>30 seconds</strong></div><hr style="border:0;border-top:1px solid var(--line);margin:13px 0"><div class="toolbar" style="justify-content:space-between"><span>Priority</span><strong>Higher payout opportunities</strong></div><hr style="border:0;border-top:1px solid var(--line);margin:13px 0"><div class="toolbar" style="justify-content:space-between"><span>Bet placement</span><strong>Manual only</strong></div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+    <h2>Connect The Odds API</h2><p class="tiny">Paste your API key here from your phone. It is sent directly to this server and saved in a private server-side file. It is never displayed back in the dashboard.</p>
+    <label class="tiny" for="oddsApiKey">The Odds API key</label><input id="oddsApiKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Paste API key" style="display:block;width:100%;box-sizing:border-box;margin:7px 0 14px;background:#0d1522;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:12px">
+    <label class="tiny" for="adminPassword">EdgeFinder admin password</label><input id="adminPassword" type="password" autocomplete="new-password" placeholder="Create a password (12+ characters)" style="display:block;width:100%;box-sizing:border-box;margin:7px 0 14px;background:#0d1522;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:12px">
+    <button class="primary" id="saveApiKeyBtn" type="button">Save API key securely</button><div id="credentialStatus" class="notice" role="status">Not configured yet. This page must be opened from your running EdgeFinder server (not as a downloaded HTML file).</div>
+    <p class="tiny" style="margin-top:12px">Your admin password protects future API-key changes. Keep it private. If you deploy EdgeFinder publicly, use HTTPS and restrict access to your dashboard.</p>
+  </div>
+</section>
+<div class="foot">EDGEFINDER · Live-feed MVP · Source quotes only; no verified probability edge or automatic bet placement. Verify every price before wagering.</div>
+</div>
+<script>
+const demoMarkets=[
+{id:1,sport:"NBA",game:"Celtics vs. Knicks",market:"Player prop",pick:"Jayson Tatum 25+ points",odds:1.82,edge:3.4,source:"Demo book"},
+{id:2,sport:"NFL",game:"Bills vs. Jets",market:"Player prop",pick:"Josh Allen 225+ pass yds",odds:1.91,edge:2.8,source:"Demo book"},
+{id:3,sport:"NBA",game:"Lakers vs. Suns",market:"Game total",pick:"Over 224.5 points",odds:1.95,edge:2.1,source:"Demo book"},
+{id:4,sport:"NHL",game:"Rangers vs. Bruins",market:"Player prop",pick:"Artemi Panarin 2+ shots",odds:1.67,edge:1.8,source:"Demo book"},
+{id:5,sport:"NCAA Basketball",game:"Duke vs. UNC",market:"Spread",pick:"Duke -3.5",odds:1.91,edge:1.2,source:"Demo book"},
+{id:6,sport:"Soccer",game:"Arsenal vs. Chelsea",market:"Moneyline",pick:"Arsenal draw-no-bet",odds:1.74,edge:0.7,source:"Demo book"}
+];
+let slip=[];
+const $=id=>document.getElementById(id);
+function switchTab(name){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));document.querySelectorAll(".tabview").forEach(v=>v.classList.toggle("active",v.id===name));}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+function renderMarkets(){
+ let rows=[...demoMarkets],sport=$("sportFilter").value,type=$("typeFilter").value,q=$("searchFilter").value.toLowerCase(),sort=$("sortFilter").value;
+ rows=rows.filter(x=>(sport==="all"||x.sport===sport)&&(type==="all"||x.market===type)&&(x.game+" "+x.pick).toLowerCase().includes(q));
+ rows.sort((a,b)=>sort==="edge"?((b.edge??-Infinity)-(a.edge??-Infinity))||b.odds-a.odds:b.odds-a.odds);
+ $("marketRows").innerHTML=rows.map(x=>`<tr><td><div class="match">${x.game}</div><div class="tiny">${x.sport}</div></td><td><span class="pill">${x.market}</span></td><td>${x.pick}</td><td><strong>${x.odds.toFixed(2)}</strong></td><td class="edge">${x.edge===null?"Not calculated":"+"+x.edge.toFixed(1)+"%"}</td><td class="tiny">${x.source}</td><td><button class="pickbtn" onclick="addPick(${demoMarkets.indexOf(x)})">+ Add</button></td></tr>`).join("")||`<tr><td colspan="7" class="muted">No rows match those filters.</td></tr>`;
+ $("topRows").innerHTML=demoMarkets.slice(0,3).map(x=>`<tr><td><div class="match">${x.game}</div><div class="tiny">${x.sport}</div></td><td>${x.pick}</td><td>${x.odds.toFixed(2)}</td><td class="edge">${x.edge===null?"Not calculated":"+"+x.edge.toFixed(1)+"%"}</td><td><button class="pickbtn" onclick="addPick(${demoMarkets.indexOf(x)})">+ Add</button></td></tr>`).join("");
+}
+function addPick(index){let x=demoMarkets[index];if(x&&!slip.some(p=>p.id===x.id)){slip.push(x);renderSlip();calcParlay();}}
+function renderSlip(){
+ $("slipItems").innerHTML=slip.length?slip.map((x,i)=>`<div class="pick"><div class="picktop"><div class="pickname">${x.pick}</div><button class="pickbtn" onclick="removePick(${i})">Remove</button></div><div class="pickmeta">${x.game} · ${x.sport} · Odds ${x.odds.toFixed(2)}</div></div>`).join(""):`<div class="empty">No selections yet. Add picks from Market scanner.</div>`;
+ $("quickSlip").textContent=slip.length?`${slip.length} selection(s) added · review in Parlay Builder`:"Your bet slip is empty.";
+}
+function removePick(i){slip.splice(i,1);renderSlip();calcParlay();}
+function calcParlay(){
+ let odds=slip.reduce((a,x)=>a*x.odds,1),stake=Math.max(0,Number($("stake").value)||0);
+ $("combinedOdds").textContent=slip.length?odds.toFixed(2)+"×":"—";
+ $("payout").textContent=slip.length?"$"+(odds*stake).toFixed(2):"$—";
+ $("riskBar").style.width=slip.length?Math.min(100,slip.length*9)+"%":"0%";
+ $("parlayNote").textContent=slip.length?`${slip.length} legs · Illustrative return $${(odds*stake).toFixed(2)} including stake. Actual SGP pricing may differ; no win probability is implied.`:"Add picks to calculate a sample return. This is not a probability forecast.";
+}
+["sportFilter","typeFilter","sortFilter","searchFilter"].forEach(id=>$(id).addEventListener("input",renderMarkets));
+$("clearSlip").onclick=()=>{slip=[];renderSlip();calcParlay();};
+$("generateBtn").onclick=()=>{let n=Number($("legCount").value),style=$("parlayStyle").value;let candidates=[...demoMarkets].sort((a,b)=>style==="aggressive"?b.odds-a.odds:style==="conservative"?b.edge-a.edge:(b.edge+a.odds)-(a.edge+b.odds));slip=candidates.slice(0,Math.min(n,candidates.length));renderSlip();calcParlay();};
+$("sampleBtn").onclick=()=>{slip=demoMarkets.slice(0,3);renderSlip();calcParlay();};
+$("stake").addEventListener("input",calcParlay);
+$("refreshBtn").onclick=()=>{renderMarkets();$("refreshBtn").textContent="✓ View refreshed";setTimeout(()=>$("refreshBtn").textContent="↻ Refresh view",1300);};
+
+let liveMode=false, isConnecting=false, refreshTimer=null;
+let previousQuotes=new Map(), liveScanNumber=0;
+async function connectLiveFeeds(){
+ const btn=$("connectBtn"), notice=$("dataNotice");
+ if(isConnecting) return;
+ isConnecting=true; btn.disabled=true; btn.textContent="Refreshing…";
+ try{
+   const results=await Promise.allSettled([
+     fetch("/api/odds?sport=upcoming").then(async r=>{const d=await r.json();if(!r.ok)throw new Error(d.error||"Sportsbook feed unavailable");return d;}),
+     fetch("/api/kalshi/sports?limit=1000").then(async r=>{const d=await r.json();if(!r.ok)throw new Error(d.error||"Kalshi feed unavailable");return d;})
+   ]);
+   const oddsResult=results[0], kalshiResult=results[1];
+   if(oddsResult.status!=="fulfilled") throw oddsResult.reason;
+   const oddsData=oddsResult.value;
+   const kalshiData=kalshiResult.status==="fulfilled"?kalshiResult.value:null;
+   const liveRows=[]; let newSelections=0, movedSelections=0;
+   for(const ev of (oddsData.events||[])){
+     const bookies=ev.bookmakers||[];
+     const book=bookies.find(b=>b.key==="fanduel")||bookies[0];
+     for(const m of (book?.markets||[])){
+       for(const outcome of (m.outcomes||[])){
+         const id="live-"+ev.id+"-"+m.key+"-"+outcome.name+"-"+(outcome.point??"");
+         const price=Number(outcome.price);
+         const old=previousQuotes.get(id);
+         let movement="Unchanged";
+         if(!old){movement="NEW";newSelections++;}
+         else if(Number.isFinite(price)&&Math.abs(price-old.price)>=0.0001){
+           const pct=((price-old.price)/old.price)*100;
+           movement=(pct>0?"Odds up ":"Odds down ")+Math.abs(pct).toFixed(1)+"%";
+           movedSelections++;
+         }
+         previousQuotes.set(id,{price,seenAt:Date.now()});
+         liveRows.push({
+           id,sport:ev.sport_title||ev.sport_key||"Sports",
+           game:`${ev.away_team} vs. ${ev.home_team}`,
+           market:m.key==="h2h"?"Moneyline":m.key==="spreads"?"Spread":m.key==="totals"?"Game total":m.key,
+           pick:`${outcome.name}${outcome.point!==undefined?" "+outcome.point:""}`,
+           odds:price,edge:null,source:(book?.title||"Sportsbook")+" · "+movement,
+           updated:m.last_update||book?.last_update||null,movement
+         });
+       }
+     }
+   }
+   if(!liveRows.length) throw new Error("No sportsbook selections returned by the provider for this scan.");
+   demoMarkets.splice(0,demoMarkets.length,...liveRows);
+   liveMode=true; liveScanNumber++;
+   renderMarkets();
+   $("marketCount").textContent=String(liveRows.length);
+   $("newCount").textContent=String(liveScanNumber===1?liveRows.length:newSelections);
+   const kalshiText=kalshiData?`${(kalshiData.markets||[]).length} open sports markets`:`Kalshi feed unavailable (${kalshiResult.reason?.message||"check connection"})`;
+   notice.textContent=`LIVE SCAN #${liveScanNumber} · ${liveRows.length} sportsbook selections · ${newSelections} new · ${movedSelections} price changes · ${kalshiText}. FanDuel is preferred when returned by the provider. No model edge is calculated. Updated ${new Date().toLocaleTimeString()}.`;
+   const status=$("feedStatus");status.classList.remove("demo");status.innerHTML='<span class="dot"></span> LIVE FEED';
+   btn.textContent="Live feeds connected";
+   if(!refreshTimer) refreshTimer=setInterval(connectLiveFeeds,30000);
+ }catch(err){
+   notice.textContent=`${liveMode?"Live feed refresh failed; keeping the last successful quotes.":"Live connection not ready"}: ${err.message}. Open Settings to save your API key, and confirm the server is running.`;
+   btn.textContent=liveMode?"Retry live feeds":"Retry live feeds";
+ }finally{isConnecting=false;btn.disabled=false;}
+}
+$("connectBtn").addEventListener("click",connectLiveFeeds);
+
+async function checkCredentialStatus(){
+ try{const r=await fetch("/api/health");const d=await r.json();const el=$("credentialStatus");if(el)el.textContent=d.oddsKeyConfigured?"API key is configured on this server. You can connect live feeds.":"No API key saved yet. Paste it above and save.";}
+ catch{const el=$("credentialStatus");if(el)el.textContent="Server not reachable. Open this dashboard from the running EdgeFinder server.";}
+}
+$("saveApiKeyBtn").addEventListener("click",async()=>{
+ const key=$("oddsApiKey").value.trim(),password=$("adminPassword").value;
+ const status=$("credentialStatus"),btn=$("saveApiKeyBtn");
+ if(!key||!password){status.textContent="Enter both the API key and an admin password.";return;}
+ btn.disabled=true;btn.textContent="Saving…";
+ try{const r=await fetch("/api/settings/credentials",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({oddsKey:key,adminPassword:password})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not save credentials");
+   status.textContent=d.message;$("oddsApiKey").value="";$("adminPassword").value="";connectLiveFeeds();
+ }catch(e){status.textContent=e.message;}finally{btn.disabled=false;btn.textContent="Save API key securely";}
+});
+function init(){renderMarkets();renderSlip();calcParlay();checkCredentialStatus();}
+init();
+</script>
+</body></html>
